@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <title>Орбіта Місяця на CSS3</title>
+    <style>
+        /* Загальні стилі та фон космосу */
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #000;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Контейнер для позиціонування Землі та Місяця */
+        .orbit-container {
+            position: relative;
+            width: 800px;
+            height: 800px;
+            margin: 50px;
+            background: radial-gradient(circle at center, #01011a 0%, #000 100%);
+            border-radius: 50%;
+        }
+
+        /* Стиль Землі */
+        #earth {
+            position: relative;
+            z-index: 1;
+            display: block;
+            width: 200px;
+            height: auto;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            position: absolute;
+            margin: 0;
+            border-radius: 50%;
+        }
+
+        /* Стиль Місяця */
+        #moon {
+            position: absolute;
+            top: 250px;
+            left: 250px;
+            width: 80px;
+            height: auto;
+            z-index: 0;
+            border-radius: 50%;
+            animation: 5s orbita linear infinite;
+        }
+
+        /* Ключові кадри орбіти */
+        @keyframes orbita {
+            0% {
+                top: 250px;
+                left: 250px;
+                z-index: 0;
+                width: 110px;
+                transform: rotate(0deg);
+            }
+            25% {
+                top: 150px;
+                left: 550px;
+                z-index: 2;
+                width: 125px;
+                transform: rotate(90deg);
+            }
+            50% {
+                top: 280px;
+                left: 280px;
+                z-index: 2;
+                width: 140px;
+                transform: rotate(180deg);
+            }
+            75% {
+                top: 500px;
+                left: 20px;
+                z-index: 0;
+                width: 125px;
+                transform: rotate(270deg);
+            }
+            100% {
+                top: 250px;
+                left: 250px;
+                z-index: 0;
+                width: 110px;
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Адаптація для різних екранів */
+        @media (max-width: 900px) {
+            .orbit-container {
+                width: 500px;
+                height: 500px;
+                margin: 20px;
+            }
+            #earth {
+                width: 120px;
+            }
+            #moon {
+                width: 50px;
+                top: 150px;
+                left: 150px;
+            }
+            @keyframes orbita {
+                0% { top: 150px; left: 150px; width: 70px; z-index: 0; }
+                25% { top: 80px; left: 340px; width: 80px; z-index: 2; }
+                50% { top: 180px; left: 180px; width: 90px; z-index: 2; }
+                75% { top: 320px; left: 20px; width: 80px; z-index: 0; }
+                100% { top: 150px; left: 150px; width: 70px; z-index: 0; transform: rotate(360deg); }
+            }
+        }
+
+        .info {
+            position: fixed;
+            bottom: 10px;
+            left: 10px;
+            color: white;
+            background: rgba(0,0,0,0.6);
+            padding: 5px 10px;
+            font-family: monospace;
+            font-size: 12px;
+            border-radius: 8px;
+            pointer-events: none;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+<div class="orbit-container">
+    <img src="https://tse1.mm.bing.net/th/id/OIP.UuXkochkmDZFwuwiRfoRywHaGL?rs=1&pid=ImgDetMain&o=7&rm=3" alt="Earth" id="earth" style="max-width:100%; border-radius:50%;">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg" alt="Moon" id="moon" style="border-radius:50%;">
+</div>
+<div class="info">
+    🌍 Земля | 🌙 Місяць: рух по орбіті, зміна z-index, обертання, зміна розміру
+</div>
+</body>
+</html>
